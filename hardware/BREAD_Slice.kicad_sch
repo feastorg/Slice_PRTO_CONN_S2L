@@ -12365,7 +12365,7 @@
 			)
 		)
 		(property "Value" "WS2812B-4020"
-			(at 39.37 62.23 0)
+			(at 38.1 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12782,7 +12782,7 @@
 			)
 		)
 		(property "Value" "100n 50V X7R"
-			(at 56.896 82.55 0)
+			(at 56.896 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
