@@ -8,7 +8,7 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "BREAD Slice / Prototyping Terminal Connectors / SLC_PRTO_CONN / G3 r1 12-2026")
+		(title "SLC_PRTO_CONN G3 r1")
 		(date "2026-12")
 		(rev "G3 r1")
 	)
