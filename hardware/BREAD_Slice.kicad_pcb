@@ -12182,6 +12182,19 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "DFE322520FD-4R7M=P2"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6621248f-9ee9-4b74-a9fb-540bf8b4e49c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
 		(path "/aa9de001-57be-438d-986c-720fcbdf25a1")
 		(sheetname "/")
