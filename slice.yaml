@@ -1,5 +1,5 @@
-# slice.yaml: BREAD Slice manifest, schema 2.2 (bread-infra spec/slice/slice-manifest-spec.md)
-schema_version: '2.2'
+# slice.yaml: BREAD Slice manifest, schema 2.4 (bread-infra spec/slice/slice-manifest-spec.md)
+schema_version: '2.4'
 id: slice-prto-conn-s2l
 name: Prototyping Slice — Terminal Connectors
 summary: Prototyping slice with terminal connectors for quick wiring on a small 2-layer PCB.
@@ -17,6 +17,8 @@ hardware:
   mcu:
     form_factor: nano
   core: v1
+  legend:
+    name: CONN
 interfaces:
   host:
     address_default: null
