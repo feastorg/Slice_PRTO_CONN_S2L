@@ -2748,6 +2748,18 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-07100KL"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3aa6fbea-c97e-48a0-be73-69db8eb2660e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/8d68d0d0-9333-4f39-bc07-2b1f79e3cdbc")
 		(sheetname "/")
 		(sheetfile "BREAD_Slice.kicad_sch")
@@ -7164,6 +7176,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-071KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "36bda320-40bf-42e8-8494-35f18d9b129b")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -11787,6 +11811,19 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0db28245-8015-40ab-8ae7-4b9630085078")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify mirror)
