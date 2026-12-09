@@ -9,7 +9,7 @@ the Nano's free pins out to screw terminals, each paired with GND, with
 **Board:** S, 70 × 100 mm · **MCU:** Arduino Nano ·
 **Generation:** G3 · details in [`slice.yaml`](slice.yaml)
 
-**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/Slice_PRTO_CONN_S2L/)
+**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/hardware/Slice_PRTO_CONN_S2L/)
 
 ## Connections
 
