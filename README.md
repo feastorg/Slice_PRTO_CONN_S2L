@@ -50,6 +50,10 @@ rail and even pins GND:
 | J20 | +3V3 GND | +3.3V (the Nano's 3V3 pin) on odd pins, GND on even pins |
 | J19 | +5V GND | +5V from the buck on odd pins, GND on even pins |
 
+Draw up to 2 A from J18: its +12V track rises about 7 °C at that current
+(IPC-2221, 1 oz). The +5V on J19 comes from the 2 A buck that also runs the
+Nano.
+
 ## Nano pin map
 
 | Pin | Net | Purpose |
