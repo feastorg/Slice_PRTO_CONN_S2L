@@ -7459,9 +7459,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim yes)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-00005fe4a934")
 		(property "Reference" "#SYM1"
@@ -7486,7 +7486,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Symbol:OSHW-Symbol_6.7x6mm_SilkScreen"
+		(property "Footprint" ""
 			(at 278.13 173.99 0)
 			(hide yes)
 			(show_name no)
