@@ -11318,7 +11318,7 @@
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C2"
-			(at 0 -2.845 180)
+			(at -3.75 0 180)
 			(layer "B.SilkS")
 			(uuid "6f5124c0-c832-42f2-8d6a-7a8be9ad2c24")
 			(effects
@@ -12323,7 +12323,7 @@
 	)
 	(gr_rect
 		(start 124.75 112.516)
-		(end 138.35 130.3)
+		(end 138.35 128)
 		(stroke
 			(width 0.12)
 			(type dash)
