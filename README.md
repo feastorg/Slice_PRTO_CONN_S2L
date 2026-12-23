@@ -70,12 +70,18 @@ Nano.
 ## Status
 
 - Built: not yet built. The silkscreen title reads
-  `BREAD Slice / Prototyping / Terminal Connectors / SLC_PRTO_CONN / R1 11-2026`.
+  `BREAD Slice / Prototyping / Terminal Connectors / SLC_PRTO_CONN / G3 r1 12-2026`.
+- Hand parts: A1 (Arduino A000005), D1, J1 (Sullins PPTC101LGBN-RC), J2-J17
+  (TE 282834-2), J18-J20 (Sullins PRPC010DAAN-RC), R1 and R2. R1 and R2 are
+  on the front; soldering them by hand keeps JLC's parts on the back only.
+- Assembly: snap the JLC panel's rails off and sand the edge before soldering
+  the hand parts; a break-off tab sits partly in front of D1. The two on the top
+  edge sit in front of J4, J5, J7 and J8.
 - Tested: no bench records yet.
 - Known issues:
-  [#6](https://github.com/feastorg/Slice_PRTO_CONN_S2L/issues/6) (core
-  v1 follow-ups: buck values, part numbers, silk title, front-edge
-  exception, missing template parts, hole keep-outs).
+  [#6](https://github.com/feastorg/Slice_PRTO_CONN_S2L/issues/6) (the
+  template parts this board lacks: reverse diode, 47u bulk capacitor and the
+  Nano's 100n).
 
 ## Use
 
