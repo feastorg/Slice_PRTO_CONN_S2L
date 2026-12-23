@@ -17,6 +17,23 @@ hardware:
   mcu:
     form_factor: nano
   core: v1
+  heights:
+    J2: 10.0
+    J3: 10.0
+    J4: 10.0
+    J5: 10.0
+    J6: 10.0
+    J7: 10.0
+    J8: 10.0
+    J9: 10.0
+    J10: 10.0
+    J11: 10.0
+    J12: 10.0
+    J13: 10.0
+    J14: 10.0
+    J15: 10.0
+    J16: 10.0
+    J17: 10.0
   legend:
     name: CONN
 interfaces:
