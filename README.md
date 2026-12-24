@@ -46,51 +46,70 @@ rail and even pins GND:
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
-| J18 | +12V GND | bus +12V on odd pins, GND on even pins |
-| J20 | +3V3 GND | +3.3V (the Nano's 3V3 pin) on odd pins, GND on even pins |
+| J18 | 12V 1.2A, +12V GND | bus +12V through the resettable fuse F1 on odd pins, GND on even pins |
+| J20 | 3V3 50mA, +3V3 GND | +3.3V (the Nano's 3V3 pin) on odd pins, GND on even pins |
 | J19 | +5V GND | +5V from the buck on odd pins, GND on even pins |
 
-Draw up to 2 A from J18: its +12V track rises about 7 °C at that current
-(IPC-2221, 1 oz). The +5V on J19 comes from the 2 A buck that also runs the
-Nano. The +3V3 on J20 is the Nano's 3V3 pin: 50 mA at most, from its FT232RL
-(Arduino A000005 datasheet, power tree).
+**J18 carries 12 V and stands beside J20, the Nano's 3.3 V.** Check the label before you plug in: 12 V on J20
+can destroy the Nano.
+
+**Draw 1.2 A at most from J18.** F1 (PTTC SMD1812P200TF/16) holds 2 A at 23 °C and 1.45 A at 70 °C, and trips at
+3.5 A.
+
+A short here takes the 12 V of the whole stack down until F1 trips, which takes seconds, and with a small
+supply it may never trip. The other Slices then start again by themselves. Press the stop and switch the
+Loaf off before you clear the short.
+
+**Never mains.** The screw terminals go straight to the Nano's pins, which take 0 to 5 V.
+
+The +5V on J19 comes from the 2 A buck that also runs the Nano. The +3V3 on
+J20 is the Nano's 3V3 pin: 50 mA at most, from its FT232RL (Arduino A000005
+datasheet, power tree).
 
 ## Nano pin map
 
 | Pin | Net | Purpose |
 | --- | --- | --- |
-| D2 | E_STOP_IN | E-stop input, LOW = stop: bus E_STOP through R1 (1k), 100k pull-down R2 |
-| D3 | INT | bus INT |
-| D4 | SYNC | bus SYNC |
+| D2 | E_STOP_IN | E-stop input, LOW = stop, through the buffer U2 |
+| D3 | INT | bus INT, through JP3 |
+| D4 | SYNC | bus SYNC, through JP4 |
 | D5 | LED | WS2812B status LED |
 | D6-D13 | D6-D13 | terminals J9-J2 |
 | A0-A3, A6, A7 | A0-A3, A6, A7 | terminals J11-J16 |
 | AREF, RESET | AREF, RESET | terminals J10, J17 |
-| A4 / A5 | I2C_DAT / I2C_CLK | bus I2C |
+| A4 / A5 | I2C_DAT / I2C_CLK | bus I2C, through JP2 / JP1 |
+
+**D2 is the stack's e-stop. Never make it an output and never switch its pull-up on. Do not run
+example sketches that use pins 2 to 5:** D3, D4 and D5 are INT, SYNC and the status LED.
+U2 keeps such a sketch from holding the other Slices at run, but this Slice would no longer see a stop.
+
+JP1–JP4, named on the silkscreen above "JP: BUS", are solder jumpers, bridged
+as made. Cut one to free its Nano pin from the bus.
 
 ## Status
 
 - Built: not yet built. The silkscreen title reads
   `BREAD Slice / Prototyping / Terminal Connectors / SLC_PRTO_CONN / G3 r1 12-2026`.
-- Hand parts: A1 (Arduino A000005), D1, J1 (Sullins PPTC101LGBN-RC), J2-J17
-  (TE 282834-2), J18-J20 (Sullins PRPC010DAAN-RC), R1 and R2. R1 and R2 are
-  on the front; soldering them by hand keeps JLC's parts on the back only.
+- Hand parts: A1 (Arduino A000005) in two 1x15 2.54 mm female headers (Sullins PPTC151LFBN-RC or
+  equal), D1, J1 (Sullins PPTC101LGBN-RC), J2-J17 (TE 282834-2) and J18-J20 (Sullins
+  PRPC010DAAN-RC). JLC places the other 16 parts, all on the back.
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering
   the hand parts; a break-off tab sits partly in front of D1. The two on the top
   edge sit in front of J4, J5, J7 and J8.
 - Tested: no bench records yet.
 - Known issues:
   [#6](https://github.com/feastorg/Slice_PRTO_CONN_S2L/issues/6) (the
-  template parts this board lacks: reverse diode, 47u bulk capacitor and the
-  Nano's 100n).
+  template's 47u bulk capacitor and the Nano's 100n, which this board lacks). D3 now
+  keeps a reversed supply off the buck.
 
 ## Use
 
-**Do not plug USB into a Slice that sits in an unpowered Loaf.** USB feeds the
-Nano's +5V. From there current runs back through the buck (L1, then U1's
-internal switch) onto the +12V bus, at about 4 V by calculation. Every Slice in
-the Loaf shares that bus, so one laptop port may try to power them all. Power
-the Loaf first, or take the Slice out.
+**Fit the Loaf's printed guide, supply off, and check that pin 1 meets pin 1.** One pin off puts 12 V
+on the bus lines.
+
+**USB does not feed the Loaf.** On USB alone, everything on this Slice's +5V runs from the PC's
+port. The Nano's own fuse is 500 mA. D3 keeps USB off the +12V bus, apart from its leakage
+(B340A: 0.5 mA at most at 25 °C, 20 mA at 100 °C), and the buck stays off until the bus has 7 to 8 V.
 
 Firmware: none; the board is a base for whatever circuit is built on it.
 A sketch for it must read the e-stop (D2 on a Nano) with no internal
