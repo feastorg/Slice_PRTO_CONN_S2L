@@ -1,14 +1,15 @@
 # Copy to .github/workflows/release.yml in a board repo.
 #
-# Pushing a tag such as g3-r1 publishes main's build of that commit as a pre-release: the files to order the board
-# from. Run by hand, it makes the same package as an artifact and releases nothing. How to release a board:
+# Pushing a tag such as g3-r1, or r1 on a Grain, publishes main's build of that commit as a pre-release: the files to
+# order the board from. Run by hand, it makes the same package as an artifact and releases nothing. How to release a
+# board:
 # https://github.com/feastorg/bread-infra/blob/main/docs/jlc-ordering.md#releasing-a-board
 
 name: Release
 
 on:
   push:
-    tags: ["g[0-9]+-r[0-9]+"]
+    tags: ["g[0-9]+-r[0-9]+", "r[0-9]+"]
   workflow_dispatch:
 
 permissions:
@@ -17,4 +18,4 @@ permissions:
 
 jobs:
   release:
-    uses: feastorg/bread-infra/.github/workflows/board-release.yml@v1.21.12
+    uses: feastorg/bread-infra/.github/workflows/board-release.yml@v1.21.20
