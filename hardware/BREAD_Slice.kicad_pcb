@@ -12870,7 +12870,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "4.7uH Isat>=1.4A"
+		(property "Value" "4.7uH Isat>=3A"
 			(at 0 -2.28 0)
 			(layer "B.Fab")
 			(uuid "aa0338ce-d759-4269-8041-aceab5fedd00")
