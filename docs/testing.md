@@ -1,36 +1,16 @@
 ---
 title: "Testing Instructions"
-description: "Hardware and firmware testing checklist and procedures."
+description: "First checks for the terminal connector prototyping slice."
 ---
 
-Testing procedures for this Slice. Covers manual validation and optional automated checks.
+No board has been built, so there are no bench records yet, and there is no
+firmware to test.
 
-## ✅ Hardware Checklist
+## First board
 
-- [ ] Visual inspection (solder joints, polarity, orientation)
-- [ ] No shorts across power rails
-- [ ] All headers and connectors populated
-
-## ⚡ Power-On Verification
-
-1. Apply logic power (e.g., 5V).
-2. Confirm LED heartbeat (if present).
-3. Measure voltage rails at test points.
-
-## 📟 Functional Tests
-
-| Test        | Method                            | Expected Result                     |
-| ----------- | --------------------------------- | ----------------------------------- |
-| UART output | Connect USB-Serial, open terminal | Data output at expected baud rate   |
-| Input test  | Drive digital/PWM input           | MCU registers or reacts accordingly |
-| Output test | Scope or multimeter at output pin | Output toggles or changes as coded  |
-
-## 🔁 Firmware Regression (if present)
-
-```bash
-pio run -t test
-```
-
-## 📷 Test Setup
-
-<!-- insert annotated image of bench setup under docs/assets/ and insert here -->
+1. Before power, without the Nano: no short from +12V or +5V to GND.
+2. On 12 V, still without the Nano: +5V reads 4.9 to 5.1 V.
+3. Fit the Nano and load a sketch that prints D2. With the e-stop line open or
+   low it reads LOW, with 5 V on the line HIGH.
+4. Light D1 from D5.
+5. With a meter: pin 2 of every terminal J2-J17 is GND.
