@@ -52,7 +52,8 @@ rail and even pins GND:
 
 Draw up to 2 A from J18: its +12V track rises about 7 °C at that current
 (IPC-2221, 1 oz). The +5V on J19 comes from the 2 A buck that also runs the
-Nano.
+Nano. The +3V3 on J20 is the Nano's 3V3 pin: 50 mA at most, from its FT232RL
+(Arduino A000005 datasheet, power tree).
 
 ## Nano pin map
 
@@ -84,6 +85,12 @@ Nano.
   Nano's 100n).
 
 ## Use
+
+**Do not plug USB into a Slice that sits in an unpowered Loaf.** USB feeds the
+Nano's +5V. From there current runs back through the buck (L1, then U1's
+internal switch) onto the +12V bus, at about 4 V by calculation. Every Slice in
+the Loaf shares that bus, so one laptop port may try to power them all. Power
+the Loaf first, or take the Slice out.
 
 Firmware: none; the board is a base for whatever circuit is built on it.
 A sketch for it must read the e-stop (D2 on a Nano) with no internal
