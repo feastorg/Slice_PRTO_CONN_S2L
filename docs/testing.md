@@ -16,5 +16,7 @@ firmware to test.
 4. Light D1 from D5.
 5. With a meter: pin 2 of every terminal J2-J17 is GND.
 6. Take the 12 V off, join 1 kΩ from +12V to GND and plug USB into the Nano. +12V reads under
-   0.6 V: D3 blocks. Then switch the 12 V on with USB still in: +5V stays under 5.5 V.
-7. On 12 V, J18 reads the bus voltage. Load it with 1.2 A: it drops by less than 0.2 V.
+   0.6 V: D3 blocks.
+7. Take the 1 kΩ off and leave USB in. Switch the 12 V on, with an oscilloscope on +5V: the peak stays
+   under 5.5 V.
+8. Unplug USB. On 12 V, J18 reads the bus voltage. Load it with 1.2 A: it drops by less than 0.2 V.
