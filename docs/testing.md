@@ -10,9 +10,9 @@ the core that comes with the board: the supply, the e-stop input and the LED. Wh
 its own test, and the last section says how to start that. If a step fails, switch off, do what it says,
 and repeat it before you go on.
 
-- **You need** a bench supply for 12 V, 2 A with a current limit and an output switch; a meter; an
-  oscilloscope; a 1x10 strip of pins for J1; two of 1 kΩ, one with a switch on two clip leads, the **stop
-  lead**; one of 10 Ω, 50 W, on a metal plate; a thermometer; and a Loaf with an [e-stop
+- **You need** a bench supply that goes from 6 to 12 V, 2 A, with a current limit and an output switch; a
+  meter; an oscilloscope; a 1x10 strip of pins for J1; two of 1 kΩ, one with a switch on two clip leads,
+  the **stop lead**; one of 10 Ω, 50 W, on a metal plate; a thermometer; and a Loaf with an [e-stop
   chain](https://github.com/feastorg/Loaf_x004/blob/main/docs/controller-wiring/index.md#e-stop) for the
   last test.
 - **A test sketch,** which does not exist yet. Once a second it prints `digitalRead(2)`, with `pinMode(2,
@@ -72,10 +72,10 @@ not a live plug.
 
 ## USB and 12 V together
 
-7. **USB alone.** Fit the Nano, its USB socket over the word "USB". Leave the two supply wires in J1, take
-   their other ends off the supply, and clip the other 1 kΩ and the meter between those ends. USB in: +5V
-   reads 4.3 to 4.9 V (calculated), and the meter under 0.6 V, as D3 blocks. USB out, and take the 1 kΩ and
-   the meter off.
+7. **USB alone.** Fit the Nano, its USB socket over the word "USB". From here on +5V and GND are at J19.
+   Leave the two supply wires in J1, take their other ends off the supply, and clip the other 1 kΩ and the
+   meter between those ends. USB in: +5V reads 4.3 to 4.9 V (calculated), and the meter under 0.6 V, as D3
+   blocks. USB out, and take the 1 kΩ and the meter off.
    - The meter reads 2 V or more: D3 is shorted or turned round. This Slice would feed the Loaf from USB.
 8. The wires back on the supply, 12 V, limit 0.5 A, output off. Oscilloscope on +5V, its ground on GND,
    single shot, trigger at 5.3 V. USB in, then the 12 V on: the peak stays under 5.5 V, and +5V then reads
@@ -87,20 +87,23 @@ not a live plug.
 
 ## Functions
 
-9. **LED and D2 with the sketch.** The stop lead as in step 6, open. 12 V on, then USB. The LED is red and
-   the sketch prints 0. Close the lead: green, and 1. Open it: red, and 0. Then switch off.
+9. **LED and D2 with the sketch.** Switched off, clip the stop lead, open, from a +5V pin of J19 (the row
+   nearer J1) through its 1 kΩ to J1 pin 6. The 5V hole of step 6 is taken by the Nano now. 12 V on, then
+   USB. The LED is red and the sketch prints 0. Close the lead: green, and 1. Open it: red, and 0. Then
+   switch off.
    - LED dark: check D1, and that the sketch uses D5. The number changes and the colour does not: the
      sketch.
 10. **A load on +5V.** Switched off, the Nano out, 10 Ω at J19, from an odd pin (the row nearer J1) to the
-    pin beside it (GND). Limit 0.5 A, 12 V on: about 0.5 A flows in the resistor (calculated), and +5V
-    stays at 4.9 V or more. After a minute U1 on the back is warm, not hot. Switch off and take the
-    resistor off.
+    pin beside it (GND). Limit 0.5 A, 12 V on: about 0.5 A flows in the resistor (calculated). The supply
+    itself shows only about 0.25 A. +5V stays at 4.9 V or more. U1 is on the back: stand the board on its
+    edge, touching nothing. After a minute U1 is warm, not hot. Switch off and take the resistor off.
     - +5V sags: check L1, C3, C4 and the supply's limit.
 11. **1.2 A through F1,** the most this board gives. Switched off, the Nano still out, 10 Ω at J18, from
     two odd pins (the row nearer J1) to the two pins beside them (GND), limit 1.5 A. 12 V on: about 1.2 A
-    and 14 W (calculated). From J1 pin 2 to the resistor's plus the meter reads under 0.2 V. Leave it on
-    for 10 minutes and stay beside it: F1 stays under 85 °C, my own limit, and the voltage does not climb.
-    Switch off, let it cool, and take the resistor off.
+    and 14 W (calculated). From J1 pin 2 to the resistor's plus the meter reads under 0.2 V. F1 is on the
+    back, behind the bus socket: stand the board on its edge, touching nothing, and use an insulated tip.
+    Leave it on for 10 minutes and stay beside it: F1 stays under 85 °C, my own limit, and the voltage does
+    not climb. Switch off, let it cool, and take the resistor off.
     - The current falls by itself: F1 trips. Switch off, and check its solder joints. Do not test a short
       here.
 
