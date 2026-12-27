@@ -123,8 +123,8 @@ not a live plug.
 - **The screw terminals go straight to the Nano's pins:** 0 to 5 V only, never 12 V, never mains.
 - **Solder with everything off,** the Nano out and the board out of the Loaf. Then repeat step 2, and
   measure from each new supply wire to GND.
-- **First power is again on the bench supply,** never in the Loaf, at 0.1 A, with the Nano out until +5V
-  reads right. Raise the limit only to what your circuit should take.
+- **First power is again on the bench supply,** never in the Loaf, its polarity checked again, at 0.1 A,
+  with the Nano out until +5V reads right. Raise the limit only to what your circuit should take.
 - **Do not use D2 to D5 for your circuit:** e-stop, INT, SYNC and the LED. The 3V3 pin gives 50 mA at most.
 
 **A board that passes this page is still not ready for** the circuit you build on it, more than 0.5 A from
