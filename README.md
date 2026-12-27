@@ -111,8 +111,10 @@ on the bus lines.
 port. The Nano's own fuse is 500 mA. D3 keeps USB off the +12V bus, apart from its leakage
 (B340A: 0.5 mA at most at 25 °C, 20 mA at 100 °C), and the buck stays off until the bus has 7 to 8 V.
 
-Firmware: none; the board is a base for whatever circuit is built on it.
-A sketch for it must read the e-stop (D2 on a Nano) with no internal
-pull-up, as
+Firmware: only a bench test sketch, a PlatformIO project in `firmware/`. Once a
+second it prints the e-stop input on serial and shows it on the status LED, for the
+steps of [`docs/testing.md`](docs/testing.md). It has not run on hardware.
+The board is a base for whatever circuit is built on it. The sketch for that must
+read the e-stop (D2 on a Nano) with no internal pull-up, as
 [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
 requires of a G3 board.
