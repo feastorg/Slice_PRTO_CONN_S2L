@@ -1,22 +1,146 @@
 ---
 title: "Testing Instructions"
-description: "First checks for the terminal connector prototyping slice."
+description: "First power-up of the terminal connector prototyping slice."
 ---
 
-No board has been built, so there are no bench records yet, and there is no
-firmware to test.
+# Testing
 
-## First board
+The board is not built, so nothing has been measured. Values marked "calculated" are mine. This page tests
+the core that comes with the board: the supply, the e-stop input and the LED. What you build on it needs
+its own test, and the last section says how to start that. If a step fails, switch off, do what it says,
+and repeat it before you go on.
 
-1. Before power, without the Nano: no short from +12V or +5V to GND.
-2. On 12 V, still without the Nano: +5V reads 4.9 to 5.1 V.
-3. Fit the Nano and load a sketch that prints D2, read with
-   `pinMode(2, INPUT)` and no pull-up. With the e-stop line open or
-   low it reads LOW, with 5 V on the line HIGH.
-4. Light D1 from D5.
-5. With a meter: pin 2 of every terminal J2-J17 is GND.
-6. Take the 12 V off, join 1 kΩ from +12V to GND and plug USB into the Nano. +12V reads under
-   0.6 V: D3 blocks.
-7. Take the 1 kΩ off and leave USB in. Switch the 12 V on, with an oscilloscope on +5V: the peak stays
-   under 5.5 V.
-8. Unplug USB. On 12 V, J18 reads the bus voltage. Load it with 1.2 A: it drops by less than 0.2 V.
+- **You need** a bench supply for 12 V, 2 A with a current limit and an output switch; a meter; an
+  oscilloscope; a 1x10 strip of pins for J1; two of 1 kΩ, one with a switch on two clip leads, the **stop
+  lead**; one of 10 Ω, 50 W, on a metal plate; a thermometer; and a Loaf with an [e-stop
+  chain](https://github.com/feastorg/Loaf_x004/blob/main/docs/controller-wiring/index.md#e-stop) for the
+  last test.
+- **A test sketch,** which does not exist yet. Once a second it prints `digitalRead(2)`, with `pinMode(2,
+  INPUT)` and never `INPUT_PULLUP`, and sets the one WS2812B on D5 red when D2 is LOW and green when it is
+  HIGH. It drives no other pin. Load it with the Nano on the desk.
+- **What can hurt:** little here, but a short on 12 V burns you. Take rings and watches off. **With the
+  Nano fitted, never hold a loose probe on J1 pin 2:** pin 3 beside it is SCL, and 12 V there destroys the
+  Nano. The 10 Ω gets too hot to touch in step 11.
+- **"Switch off"** means: USB out, the 12 V off at the supply's output switch, then wait 5 s. **If
+  something smokes or gets hot: the 12 V first, then USB.**
+- **Where things are.** On J1 pin 1 is the square pad, and the labels count from it: GND, 12V, SCL, SDA,
+  GND, ESTOP, INT, SYNC, 12V, GND. The Nano's holes count from the end away from "USB". On J1's side: 4
+  GND, 5 D2, 8 D5, 9 to 15 D6 to D12. On the far side: 2 GND, 4 5V, 5 A7, 6 A6, 9 to 12 A3 to A0, 14 3V3,
+  15 D13.
+
+## Before power
+
+1. **Look.** Lay the board on something that does not conduct, with the Nano out. On the back: D3's band
+   points toward C1 and U1, and there are no bridges at U1 and U2. On the front: D1 shines out over the
+   edge beside "LED". No solder bridges between the pins of J1: pin 2 (12V) is beside pin 3, the bus clock.
+2. **Measure,** meter on ohms, the Nano out.
+
+   | Red lead | Black lead | Good | If not |
+   | --- | --- | --- | --- |
+   | J1 pin 2 (12V) | J1 pin 1 (GND) | climbs above 10 kΩ | near 0: a bridge, or a short near D3 or C1 |
+   | Nano hole 5V | GND | climbs above 1 kΩ | near 0: a short near U1, L1, C3 or D1 |
+   | U1 pin 1 (back, at `*`), on the pin itself | Nano hole 5V | under 1 Ω | open: solder it. Without it +5V follows the 12 V and destroys D1 and U2 |
+   | J1 pin 6 (ESTOP) | GND | about 101 kΩ | R1 or R2 is not soldered |
+   | J1 pin 2 (12V) | the +12V pins of J18 | under 1 Ω | F1 is open |
+
+3. **The terminals.** Nano out. From pin 1 of each terminal, the way away from GND on its label, to the
+   Nano hole of the same name: under 1 Ω. Pin 2 of all sixteen, J2 to J17, to GND: under 1 Ω. Each pin 1 to
+   GND: open. RESET is hole 3 and AREF hole 13 on the far side. A wrong one: look for a dry joint or a
+   bridge at that terminal.
+
+## First power
+
+Supply minus to J1 pin 1 (GND), plus to J1 pin 2 (12V), **limit 0.1 A**. Check the polarity at the wire
+ends with the meter first. D3 keeps a reversed supply off the 5 V side, but not off J18: what is connected
+there gets it reversed. 12 V on pin 3 destroys the Nano's and other parts' bus pins. Use the output switch,
+not a live plug.
+
+4. Nano out. Set 6 V and switch on: +5V, at the Nano's 5V hole, stays near 0 V. Raise it slowly to 12 V:
+   +5V comes at 7.1 to 8.1 V (calculated) and reads 4.95 to 5.10 V. The supply shows under 0.05 A.
+   - +5V above 5.2 V: the 12 V off at once, then check U1's pin 1. Supply at its limit: back to step 2.
+   - +5V missing: check D3, R4, R5, U1 and L1.
+5. **The three headers beside each other.** J18, the one nearest J1, reads the supply's 12 V between the
+   two rows, J19, the third one, 4.95 to 5.10 V, and J20, between them, 0 V, as there is no Nano. **12 V on
+   J20 would destroy the Nano:** if J20 reads anything, switch off and look for a bridge between J18 and
+   J20.
+6. **The e-stop input, without a sketch.** Nano out, 12 V on. The Nano's D2 hole reads under 0.1 V: an open
+   line is a stop. Switch off, clip the stop lead, open, from the 5V hole through its 1 kΩ to J1 pin 6
+   (ESTOP), and check that it touches no other pin. Switch on. Open: D2 under 0.1 V. Closed: 4.8 to 5.1 V.
+   Open again: under 0.1 V. **Never leave the 1 kΩ out.**
+   - D2 does not follow: check R1, R2, R3 and U2. Do not use the board in a Loaf until it does.
+   - In both cases switch off and take the stop lead off again.
+
+## USB and 12 V together
+
+7. **USB alone.** Fit the Nano, its USB socket over the word "USB". Leave the two supply wires in J1, take
+   their other ends off the supply, and clip the other 1 kΩ and the meter between those ends. USB in: +5V
+   reads 4.3 to 4.9 V (calculated), and the meter under 0.6 V, as D3 blocks. USB out, and take the 1 kΩ and
+   the meter off.
+   - The meter reads 2 V or more: D3 is shorted or turned round. This Slice would feed the Loaf from USB.
+8. The wires back on the supply, 12 V, limit 0.5 A, output off. Oscilloscope on +5V, its ground on GND,
+   single shot, trigger at 5.3 V. USB in, then the 12 V on: the peak stays under 5.5 V, and +5V then reads
+   4.95 to 5.10 V. This once: normally the 12 V comes first. Switch the 12 V off, wait 10 s, and repeat
+   with the trigger halfway between the two readings of +5V: it must fire, or the first result proves
+   nothing.
+   - Above 5.5 V: check R4 and R5, and until then never have USB and 12 V on together.
+   - In both cases switch off and take the oscilloscope off.
+
+## Functions
+
+9. **LED and D2 with the sketch.** The stop lead as in step 6, open. 12 V on, then USB. The LED is red and
+   the sketch prints 0. Close the lead: green, and 1. Open it: red, and 0. Then switch off.
+   - LED dark: check D1, and that the sketch uses D5. The number changes and the colour does not: the
+     sketch.
+10. **A load on +5V.** Switched off, the Nano out, 10 Ω at J19, from an odd pin (the row nearer J1) to the
+    pin beside it (GND). Limit 0.5 A, 12 V on: about 0.5 A flows in the resistor (calculated), and +5V
+    stays at 4.9 V or more. After a minute U1 on the back is warm, not hot. Switch off and take the
+    resistor off.
+    - +5V sags: check L1, C3, C4 and the supply's limit.
+11. **1.2 A through F1,** the most this board gives. Switched off, the Nano still out, 10 Ω at J18, from
+    two odd pins (the row nearer J1) to the two pins beside them (GND), limit 1.5 A. 12 V on: about 1.2 A
+    and 14 W (calculated). From J1 pin 2 to the resistor's plus the meter reads under 0.2 V. Leave it on
+    for 10 minutes and stay beside it: F1 stays under 85 °C, my own limit, and the voltage does not climb.
+    Switch off, let it cool, and take the resistor off.
+    - The current falls by itself: F1 trips. Switch off, and check its solder joints. Do not test a short
+      here.
+
+## E-stop on the Loaf
+
+12. The Loaf has passed its own page, its e-stop chain is fed, and no other Slice is in it. Switch off,
+    supply wires and stop lead off, the Nano back in. Loaf off, its stop pressed, the slot guide on: seat
+    the board so that pin 1 meets pin 1. Loaf on, then USB: LED red. Release the stop: green. Press it:
+    red. USB out: the LED still follows the button. Loaf off.
+    - LED green with the stop pressed: something holds the line up. Take the board out and repeat step 6.
+    - Red whatever you do: measure ESTOP at the Loaf's J2 pin 6 first, then step 6.
+
+## What you add
+
+- **The e-stop stops nothing on this board by itself.** It only reaches D2. Your sketch must read it, and
+  anything that can hurt (a motor, a heater, a valve) needs its own hardware stop as well.
+- **The screw terminals go straight to the Nano's pins:** 0 to 5 V only, never 12 V, never mains.
+- **Solder with everything off,** the Nano out and the board out of the Loaf. Then repeat step 2, and
+  measure from each new supply wire to GND.
+- **First power is again on the bench supply,** never in the Loaf, at 0.1 A, with the Nano out until +5V
+  reads right. Raise the limit only to what your circuit should take.
+- **Do not use D2 to D5 for your circuit:** e-stop, INT, SYNC and the LED. The 3V3 pin gives 50 mA at most.
+
+**A board that passes this page is still not ready for** the circuit you build on it, more than 0.5 A from
++5V, or running unattended. Also not tested: SCL, SDA, INT and SYNC.
+
+## Results
+
+Write the values here, then make a [bench
+record](https://github.com/feastorg/bread-infra/blob/main/spec/slice/bench-records.md) with the board's
+stamp and the instruments.
+
+| What (step first) | Expected | Read | Date |
+| --- | --- | --- | --- |
+| Board's stamp, sketch, instruments | | | |
+| 2: 12V to GND / +5V to GND / U1 pin 1 to +5V | above 10 kΩ / above 1 kΩ / under 1 Ω | | |
+| 4: +5V comes at / reads | 7.1 to 8.1 V / 4.95 to 5.10 V | | |
+| 6: D2, line open / closed | under 0.1 V / 4.8 to 5.1 V | | |
+| 7: 12V on USB alone, 1 kΩ | under 0.6 V | | |
+| 8: peak on +5V | under 5.5 V | | |
+| 10: +5V at 0.5 A | 4.9 V or more | | |
+| 11: loss at 1.2 A / F1 after 10 minutes | under 0.2 V / under 85 °C | | |
+| 3, 5, 9 and 12: as written | yes | | |
